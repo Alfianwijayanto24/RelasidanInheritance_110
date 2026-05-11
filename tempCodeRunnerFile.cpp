@@ -54,3 +54,35 @@ void pasien::cetakDokter(){
     }
 
 
+void dokter::cetakPasien(){
+    cout << "Daftar pasien dari dokter\""
+    <<this->nama<<"\":\n";
+    for(auto& a :daftar_pasien){
+    cout <<a->nama<< "\n";
+    }
+    cout<< endl;
+}
+int main (){
+    dokter* varDokter1 = new dokter("dr.Budi");
+    dokter* varDokter2 = new dokter("dr.Tono");
+    pasien* varPasien1 = new pasien("Andi");
+    pasien* varPasien2= new pasien("Lia");
+
+    varDokter1->tambahPasien(varPasien1);
+    varDokter1->tambahPasien(varPasien2);
+    varDokter2->tambahPasien(varPasien1);
+   
+    
+
+    varDokter1->cetakPasien();
+    varDokter2->cetakPasien();
+    varDokter1->cetakPasien();
+    varDokter2->cetakPasien();
+
+    delete varPasien1;
+    delete varPasien2;
+    delete varPasien1;
+    delete varPasien2;
+
+    return 0;
+}
